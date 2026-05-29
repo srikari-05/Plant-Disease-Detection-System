@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plant Disease Detection</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+        }
+
+        .container{
+            width:1100px;
+            min-height:650px;
+            background:rgba(255,255,255,0.1);
+            backdrop-filter:blur(12px);
+            border-radius:25px;
+            display:flex;
+            overflow:hidden;
+            box-shadow:0 10px 40px rgba(0,0,0,0.4);
+        }
+
+        .left-panel{
+            width:45%;
+            background:rgba(255,255,255,0.05);
+            padding:40px;
+            color:white;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+        }
+
+        .left-panel h1{
+            font-size:42px;
+            color:#7CFC00;
+            margin-bottom:15px;
+        }
+
+        .left-panel p{
+            color:#ddd;
+            margin-bottom:25px;
+            line-height:1.6;
+        }
+
+        .feature-box{
+            display:flex;
+            gap:15px;
+            margin-bottom:20px;
+            background:rgba(255,255,255,0.08);
+            padding:15px;
+            border-radius:15px;
+            transition:0.3s;
+        }
+
+        .feature-box:hover{
+            transform:translateX(10px);
+            background:rgba(255,255,255,0.15);
+        }
+
+        .feature-box i{
+            font-size:28px;
+            color:#7CFC00;
+        }
+
+        .right-panel{
+            width:55%;
+            padding:40px;
+            color:white;
+        }
+
+        .upload-box{
+            border:2px dashed #7CFC00;
+            border-radius:20px;
+            padding:40px;
+            text-align:center;
+            background:rgba(255,255,255,0.05);
+        }
+
+        .upload-box i{
+            font-size:60px;
+            color:#7CFC00;
+            margin-bottom:15px;
+        }
+
+        input[type="file"]{
+            margin-top:15px;
+            color:white;
+        }
+
+        button{
+            width:100%;
+            padding:16px;
+            margin-top:20px;
+            border:none;
+            border-radius:12px;
+            background:#7CFC00;
+            color:black;
+            font-size:18px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#5dd400;
+            transform:scale(1.03);
+        }
+
+        .result-card{
+            margin-top:25px;
+            background:rgba(255,255,255,0.08);
+            border-radius:20px;
+            padding:25px;
+        }
+
+        .healthy{
+            color:#7CFC00;
+        }
+
+        .diseased{
+            color:#ff4d4d;
+        }
+
+        .section-title{
+            margin-top:20px;
+            margin-bottom:10px;
+            color:#7CFC00;
+        }
+
+        ul{
+            padding-left:20px;
+        }
+
+        li{
+            margin-bottom:8px;
+            line-height:1.5;
+        }
+
+        .stats{
+            display:flex;
+            gap:15px;
+            margin-top:20px;
+        }
+
+        .stat-box{
+            flex:1;
+            background:rgba(255,255,255,0.08);
+            padding:15px;
+            border-radius:15px;
+            text-align:center;
+        }
+
+        .stat-box i{
+            font-size:25px;
+            color:#7CFC00;
+            margin-bottom:10px;
+        }
+
+        .footer{
+            margin-top:25px;
+            text-align:center;
+            color:#ccc;
+            font-size:13px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT PANEL -->
+
+    <div class="left-panel">
+
+        <h1>🌿 Plant Disease Detection</h1>
+
+        <p>
+            AI-powered system to identify plant diseases from leaf images.
+        </p>
+
+        <div class="feature-box">
+            <i class="fa-solid fa-leaf"></i>
+            <div>
+                <h3>Disease Detection</h3>
+                <p>Identify diseases instantly using CNN.</p>
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <i class="fa-solid fa-seedling"></i>
+            <div>
+                <h3>Smart Suggestions</h3>
+                <p>Get personalized crop recommendations.</p>
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <i class="fa-solid fa-shield-heart"></i>
+            <div>
+                <h3>Precautions</h3>
+                <p>Prevent disease spread effectively.</p>
+            </div>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-box">
+                <i class="fa-solid fa-microscope"></i>
+                <h3>15+</h3>
+                <p>Diseases</p>
+            </div>
+
+            <div class="stat-box">
+                <i class="fa-solid fa-brain"></i>
+                <h3>AI</h3>
+                <p>CNN Model</p>
+            </div>
+
+            <div class="stat-box">
+                <i class="fa-solid fa-chart-line"></i>
+                <h3>95%</h3>
+                <p>Accuracy</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+
+    <div class="right-panel">
+
+        <form action="/predict" method="POST" enctype="multipart/form-data">
+
+            <div class="upload-box">
+
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                <h2>Upload Leaf Image</h2>
+
+                <p>Select a plant leaf image</p>
+
+                <input type="file" name="image" required>
+
+            </div>
+
+            <button type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Predict Disease
+            </button>
+
+        </form>
+
+        {% if prediction %}
+
+        <div class="result-card">
+
+            <h2>Prediction Result</h2>
+
+            {% if "healthy" in prediction.lower() %}
+
+                <h2 class="healthy">
+                    ✅ {{ prediction }}
+                </h2>
+
+                <p><b>Confidence:</b> {{ confidence }}%</p>
+
+            {% else %}
+
+                <h2 class="diseased">
+                    ⚠ {{ prediction }}
+                </h2>
+
+                <p><b>Confidence:</b> {{ confidence }}%</p>
+
+                <h3 class="section-title">
+                    🌱 Suggestions
+                </h3>
+
+                <ul>
+                    {% for item in suggestions %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+
+                <h3 class="section-title">
+                    ⚠ Precautions
+                </h3>
+
+                <ul>
+                    {% for item in precautions %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+        <div class="footer">
+            AI Based Plant Disease Detection System
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
